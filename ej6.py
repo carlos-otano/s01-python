@@ -6,7 +6,7 @@ facturas = [
     {"numero": "SA-005", "cliente": "Talleres Iruña", "importe": "1.000,00"},
 ]
 
-
+totales_cliente = {}
 total_facturado = 0
 n_facturas = 0
 n_revisar = 0
@@ -27,5 +27,19 @@ for factura in facturas:
 
     total_facturado += importe_valor
     n_facturas += 1
+
+    cliente = factura["cliente"]
+    
+    if cliente in totales_cliente:
+        totales_cliente[cliente] = totales_cliente[cliente]+importe_valor
+    else: 
+        totales_cliente[cliente]=importe_valor
        
 print(f"El total facturado es {total_facturado:.2f} €, el número de facturas son {n_facturas} y el número de facturas a revisar son {n_revisar}")
+
+for cliente, total in totales_cliente.items():
+
+    print(f"{cliente}: {total:.2f} €")
+
+
+#print(totales_cliente)
